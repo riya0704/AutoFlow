@@ -9,14 +9,24 @@ const WorkflowStep = ({ children, isEnd = false }: { children: React.ReactNode, 
   </>
 );
 
-export function WorkflowDiagram() {
+export function WorkflowDiagram({ steps }: { steps: string[] }) {
+  if (!steps || steps.length === 0) {
+    return (
+       <div className="mt-6 flex flex-col items-center">
+        <WorkflowStep>Start</WorkflowStep>
+        <WorkflowStep>Process</WorkflowStep>
+        <WorkflowStep isEnd>End</WorkflowStep>
+      </div>
+    );
+  }
+
   return (
     <div className="mt-6 flex flex-col items-center">
-      <WorkflowStep>Start: User Input</WorkflowStep>
-      <WorkflowStep>Process Input Data</WorkflowStep>
-      <WorkflowStep>External API Call</WorkflowStep>
-      <WorkflowStep>Handle API Response</WorkflowStep>
-      <WorkflowStep isEnd>End: Update UI</WorkflowStep>
+      {steps.map((step, index) => (
+        <WorkflowStep key={index} isEnd={index === steps.length - 1}>
+          {step}
+        </WorkflowStep>
+      ))}
     </div>
   );
 }

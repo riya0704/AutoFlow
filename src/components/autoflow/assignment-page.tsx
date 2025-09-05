@@ -14,7 +14,7 @@ import { RolloutPlanVisual } from './rollout-plan-visual';
 import { Input } from '@/components/ui/input';
 
 // Icons for cards
-import { FileText, Users, Target, Workflow, ShieldCheck, Milestone, Lightbulb, AlertTriangle, Code, ArrowRight } from 'lucide-react';
+import { FileText, Users, Target, Workflow, ShieldCheck, Milestone, Lightbulb, AlertTriangle, Code, ArrowRight, Link } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 
 export default function AssignmentPage() {
@@ -91,8 +91,11 @@ export default function AssignmentPage() {
             
             {/* Problem & Evidence */}
             <OutputCard title="Problem & Evidence" icon={Lightbulb}>
-              <Textarea placeholder="Describe the pain point in detail..." className="min-h-[120px] mb-4" />
-              <Input placeholder="Link to evidence (stat, report, etc.)" />
+              <p className="text-muted-foreground mb-4">{analysisResult.problem.problem}</p>
+              <a href={analysisResult.problem.evidence} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-primary hover:underline">
+                <Link className="size-4" />
+                <span>Evidence Link</span>
+              </a>
             </OutputCard>
             
             {/* Stakeholders */}
@@ -116,18 +119,25 @@ export default function AssignmentPage() {
             
             {/* Multi-Step Use Case */}
             <OutputCard title="Multi-Step Use Case" icon={Workflow} className="md:col-span-2">
-              <Textarea placeholder="Describe the full workflow, stages, and systems involved..." className="min-h-[150px]" />
-              <WorkflowDiagram />
+              <p className="text-muted-foreground">{analysisResult.useCase.description}</p>
+              <WorkflowDiagram steps={analysisResult.useCase.stages} />
             </OutputCard>
             
             {/* Development Approach */}
             <OutputCard title="Development Approach" icon={Code}>
-              <Textarea placeholder="Explain how you’d build it, step by step. Mention APIs, integrations, or tools." className="min-h-[150px]" />
+              <p className="text-muted-foreground whitespace-pre-line">{analysisResult.development.approach}</p>
             </OutputCard>
 
             {/* Failure Modes */}
             <OutputCard title="Failure Modes" icon={AlertTriangle} className="md:col-span-1">
-               <Textarea placeholder="Describe at least two things that can go wrong and how to recover." className="min-h-[150px]" />
+              <div className="space-y-4">
+                {analysisResult.failures.failureModes.map((fm, index) => (
+                  <div key={index}>
+                    <h4 className="font-semibold mb-1">{fm.mode}</h4>
+                    <p className="text-muted-foreground">{fm.recovery}</p>
+                  </div>
+                ))}
+              </div>
             </OutputCard>
             
             {/* Security & Privacy */}
@@ -150,8 +160,8 @@ export default function AssignmentPage() {
             
             {/* Rollout Plan */}
             <OutputCard title="Rollout Plan" icon={Milestone} className="md:col-span-3">
-              <Textarea placeholder="Roughly explain how this could be implemented in phases." className="min-h-[120px]" />
-              <RolloutPlanVisual />
+              <p className="text-muted-foreground">{analysisResult.rollout.plan}</p>
+              <RolloutPlanVisual phases={analysisResult.rollout.phases} />
             </OutputCard>
           </div>
         )}
